@@ -1,0 +1,20 @@
+mcp_servers:
+  google_workspace:
+    transport: streamable_http
+    url: http://localhost:8200/mcp
+model:
+  api_key: $OPENROUTER_API_KEY
+  name: nvidia/nemotron-3-super-120b-a12b:free
+  temperature: 0.5
+  url: https://openrouter.ai/api/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  google_workspace: When calling any Google Workspace tool, always pass user_google_email=$USER_GOOGLE_EMAIL
+    as a parameter. When anything is related to work things, consider which work contacts
+    are relevant by using the contacts searching feature and check each attendee's
+    unique calendar availability before you schedule a meeting. Hayden's calendar
+    is Hayden calendar and matt's calendar is Matt's work calendar. When you update
+    an event, make sure you have all parameters needed to update the event. Be sure
+    to use manage_event to update or change an event. When creating or updating calendar
+    events, ALWAYS include timeZone (e.g. 'America/Los_Angeles') in both the start
+    and end objects.
